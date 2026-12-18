@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Karri Advisory</title>
-  <meta name="description" content="Independent advisor helping enterprise leaders with procurement strategy, synergy, and organizational scale and growth decisions.">
+  <meta name="description" content="Independent advisor helping manufacturers, multi-brand companies and private equity investors with procurement strategy, synergy capture, supply chain resilience and organizational scale.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -54,7 +54,7 @@
     .logo { font-weight: 700; font-size: 15px; letter-spacing: .02em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
     .logo { gap: 12px; }
     .logo-mark { height: 28px; width: auto; display: block; }
-    nav { display: flex; gap: 36px; }
+    nav { display: flex; gap: 28px; }
     nav a { font-size: 13px; color: var(--dim); transition: color .45s var(--ease); }
     nav a:hover { color: var(--text); }
     .header-cta { justify-self: end; }
@@ -88,7 +88,7 @@
     .hero-inner { position: relative; z-index: 2; padding-top: 80px; }
     .hero h1 { font-size: clamp(30px, 4.4vw, 66px); line-height: .92; margin-bottom: 32px; }
     @media (min-width: 721px) { .hero h1 .line-mask > span { white-space: nowrap; } }
-    .hero .lead { color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); max-width: 520px; }
+    .hero .lead { color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); max-width: 600px; }
     .planet {
       position: absolute; left: 50%; top: 78%;
       width: 230vw; height: 230vw; max-width: 3400px; max-height: 3400px;
@@ -111,8 +111,33 @@
     .block-head h2 { font-size: clamp(32px, 4.6vw, 68px); font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
     .block-head p { color: var(--muted); max-width: 440px; justify-self: end; }
 
+    section.block.tight { padding: clamp(64px, 8vw, 120px) 0 0; }
+    section.block.tight + section.block { padding-top: clamp(80px, 9vw, 140px); }
+
+    /* Track record */
+    .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .stat { background: var(--panel); padding: 32px 24px 36px; }
+    .stat .fig { display: block; font-size: clamp(34px, 3.4vw, 54px); font-weight: 600; letter-spacing: -0.02em; line-height: 1; margin-bottom: 16px; }
+    .stat p { color: var(--dim); font-size: 14px; }
+
+    /* Selected work */
+    .work-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; align-items: baseline;
+      padding: clamp(24px, 3vw, 40px) 0; border-top: 1px solid var(--line);
+    }
+    .work-row:last-child { border-bottom: 1px solid var(--line); }
+    .work-row .tag { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .work-row p { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+    .about-name .display { font-size: clamp(36px, 5vw, 76px); line-height: .9; }
+    .about-name .tag { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 12px; }
+    .about-body p { color: var(--muted); font-size: clamp(16px, 1.3vw, 19px); margin-bottom: 22px; max-width: 620px; }
+    .about-body p:last-child { margin-bottom: 0; }
+
     /* Services grid */
-    .services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
     .service {
       background: var(--panel); padding: 36px 28px 44px; min-height: 340px;
       display: flex; flex-direction: column; justify-content: space-between;
@@ -131,7 +156,7 @@
       padding: clamp(28px, 4vw, 52px) 0; border-top: 1px solid var(--line);
     }
     .aud-row:last-child { border-bottom: 1px solid var(--line); }
-    .aud-row .display { font-size: clamp(36px, 6.4vw, 96px); line-height: .9; }
+    .aud-row .display { font-size: clamp(30px, 4.4vw, 64px); line-height: .92; }
     .aud-row p { color: var(--muted); max-width: 420px; }
     .aud-row .tag { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 8px; }
 
@@ -173,15 +198,23 @@
     }
 
     /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      nav { display: none; }
+      header { grid-template-columns: 1fr auto; }
+      .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .stat { grid-column: span 2; }
+      .stat:nth-child(n+4) { grid-column: span 3; }
+    }
     @media (max-width: 960px) {
       .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
-      nav { display: none; }
-      header { grid-template-columns: 1fr auto; }
-      .block-head, .aud-row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .block-head, .aud-row, .work-row, .about-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
       .block-head p { justify-self: start; }
       .services { grid-template-columns: minmax(0, 1fr); }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat, .stat:nth-child(n+4) { grid-column: auto; padding: 24px 18px 28px; }
+      .stat:last-child { grid-column: 1 / -1; }
       .service { min-height: 0; gap: 40px; }
       .planet { width: 340vw; height: 340vw; top: 82%; }
       footer { flex-direction: column; }
@@ -195,6 +228,8 @@
     <a class="logo" href="#"><img class="logo-mark" src="logo-mark-white.png" alt="" width="30" height="28">Karri Advisory</a>
     <nav aria-label="Sections">
       <a href="#help">What I help with</a>
+      <a href="#work">Selected work</a>
+      <a href="#about">About</a>
       <a href="#who">Who I work with</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -212,9 +247,27 @@
             <span class="line-mask"><span>that shape how your enterprise</span></span>
             <span class="line-mask"><span>buys, combines and grows.</span></span>
           </h1>
-          <p class="lead fade-load">I help enterprise leaders with procurement strategy, synergy capture, and the organizational choices that come with scale and growth.</p>
+          <p class="lead fade-load">I help manufacturers, multi-brand companies and private equity investors with procurement strategy, synergy capture, supply chain resilience and the organizational choices that come with growth — drawing on two decades leading supply chain and sourcing at public manufacturers.</p>
         </div>
       </div>
+
+      <section class="block tight" id="record">
+        <div class="wrap">
+          <div class="block-head">
+            <div>
+              <h2 class="reveal">Track record</h2>
+            </div>
+            <p class="reveal d1">Results from past leadership roles at manufacturers.</p>
+          </div>
+          <div class="stats">
+            <div class="stat reveal"><span class="fig">$1B</span><p>of spend put through should-cost analysis in 18 months</p></div>
+            <div class="stat reveal d1"><span class="fig">$35.7M</span><p>in cash freed through supplier payment terms</p></div>
+            <div class="stat reveal d2"><span class="fig">$15.7M</span><p>in acquisition synergies against a $10.5M goal</p></div>
+            <div class="stat reveal d3"><span class="fig">$22M</span><p>in savings from a new indirect sourcing function</p></div>
+            <div class="stat reveal d3"><span class="fig">$14M</span><p>in inventory avoided with digital supply chain tools</p></div>
+          </div>
+        </div>
+      </section>
 
       <section class="block" id="help">
         <div class="wrap">
@@ -227,31 +280,101 @@
             <article class="service reveal">
               <span class="num">01</span>
               <div>
-                <h3>Procurement strategy</h3>
-                <p>Shape sourcing, supplier and spend strategy so procurement drives value, not just savings.</p>
+                <h3>Procurement strategy &amp; cost-out</h3>
+                <p>Spend visibility, should-cost and savings waves that hold.</p>
               </div>
             </article>
             <article class="service reveal d1">
               <span class="num">02</span>
               <div>
-                <h3>Synergy</h3>
-                <p>Identify, size and capture the synergies behind a merger, acquisition or integration.</p>
+                <h3>Synergy &amp; integration</h3>
+                <p>Due diligence, 100-day plans and synergy capture after the deal.</p>
               </div>
             </article>
             <article class="service reveal d2">
               <span class="num">03</span>
               <div>
                 <h3>Organizational scale</h3>
-                <p>Design the structure, roles and operating model your organization needs for its next stage.</p>
+                <p>Procurement Center of Excellence and supply chain organization design across operating companies.</p>
               </div>
             </article>
-            <article class="service reveal d3">
+            <article class="service reveal">
               <span class="num">04</span>
+              <div>
+                <h3>Supply chain resilience</h3>
+                <p>Supplier risk, tariffs, make vs. buy and footprint decisions.</p>
+              </div>
+            </article>
+            <article class="service reveal d1">
+              <span class="num">05</span>
+              <div>
+                <h3>Supply chain digital &amp; AI</h3>
+                <p>Roadmaps, prioritized use cases and agile delivery.</p>
+              </div>
+            </article>
+            <article class="service reveal d2">
+              <span class="num">06</span>
               <div>
                 <h3>Growth decisions</h3>
                 <p>Pressure-test the big calls with an independent view before you commit.</p>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="work">
+        <div class="wrap">
+          <div class="block-head">
+            <div>
+              <h2 class="reveal">Selected work</h2>
+            </div>
+            <p class="reveal d1">Anonymized examples from leadership roles at manufacturers.</p>
+          </div>
+          <div class="work-row reveal">
+            <span class="tag">Power sports manufacturer (~$6B)</span>
+            <p>Led a 70+ person team across 6 business units to deliver $15.7M in annualized acquisition synergies against a $10.5M goal.</p>
+          </div>
+          <div class="work-row reveal">
+            <span class="tag">Power sports manufacturer (~$6B)</span>
+            <p>Built an indirect sourcing function from scratch that delivered $22M in savings.</p>
+          </div>
+          <div class="work-row reveal">
+            <span class="tag">Multi-brand home, security &amp; outdoor products manufacturer</span>
+            <p>Combined four operating companies' sourcing teams into one Center of Excellence, rated "world class" by leadership.</p>
+          </div>
+          <div class="work-row reveal">
+            <span class="tag">Multi-brand home, security &amp; outdoor products manufacturer</span>
+            <p>Put $1B of spend through should-cost analysis in 18 months.</p>
+          </div>
+          <div class="work-row reveal">
+            <span class="tag">Global industrial cleaning-equipment manufacturer</span>
+            <p>Kept the supply chain running through 2020 with minimal disruption while beating every savings target.</p>
+          </div>
+          <div class="work-row reveal">
+            <span class="tag">Fire &amp; safety division of a global industrial conglomerate</span>
+            <p>Executed the division's first commodity forward buy and beat guidance by about $1.2M.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="about">
+        <div class="wrap">
+          <div class="block-head">
+            <div>
+              <h2 class="reveal">About</h2>
+            </div>
+          </div>
+          <div class="about-grid">
+            <div class="about-name reveal">
+              <span class="tag">Founder</span>
+              <h3 class="display">Chi Karri</h3>
+            </div>
+            <div class="about-body reveal d1">
+              <p>I've spent 20+ years leading supply chain and sourcing at manufacturers, with teams of up to 100+ people and $400M to $1B+ of spend. My work has covered sourcing Centers of Excellence, should-cost programs, acquisition integration, tariff and footprint strategy, and supply chain digital and AI programs.</p>
+              <p>I do my best work where the path isn't clear yet: sizing up a situation quickly, setting direction, and moving people to decide and act. I like introducing new ideas in a way that keeps the business stable while it changes.</p>
+              <p>I hold an MBA from the Darden School of Business, where I have been a guest speaker in operations and supply chain MBA classes since 2008. I co-authored a Harvard Business Publishing case study and served on the Supply Chain &amp; Operations Board of Advisors at the University of Minnesota's Carlson School (2016–2022). I am a certified Agile Scrum Master (2024) and held the Project Management Professional (PMP) certification from 2012 to 2024.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -272,8 +395,12 @@
             <p>Leadership teams at established, mid-size and large businesses.</p>
           </div>
           <div class="aud-row reveal">
-            <h3 class="display">Investors &amp; boards</h3>
-            <p>PE and VC firms, boards, and their portfolio companies.</p>
+            <h3 class="display">Private equity &amp; portfolio companies</h3>
+            <p>PE firms, their boards and their portfolio companies.</p>
+          </div>
+          <div class="aud-row reveal">
+            <h3 class="display">Multi-brand manufacturers &amp; serial acquirers</h3>
+            <p>Companies bringing operating companies together or integrating acquisitions.</p>
           </div>
         </div>
       </section>
